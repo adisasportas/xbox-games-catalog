@@ -6,7 +6,7 @@ const games = [
 ];
 
 beforeEach(() => {
-  global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(games) }));
+  global.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(games) }));
 });
 
 test('returns all games without a year', async () => {
@@ -20,6 +20,6 @@ test('filters by year and sends it to the API', async () => {
 });
 
 test('throws on HTTP errors', async () => {
-  global.fetch = jest.fn(() => Promise.resolve({ ok: false, status: 503 }));
+  global.fetch = vi.fn(() => Promise.resolve({ ok: false, status: 503 }));
   await expect(fetchGames()).rejects.toThrow('HTTP status 503');
 });
