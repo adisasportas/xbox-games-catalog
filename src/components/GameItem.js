@@ -1,4 +1,5 @@
 function ExternalLink({ href, children }) {
+  if (!href) return <>{children}</>;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}
@@ -8,9 +9,13 @@ function ExternalLink({ href, children }) {
 
 export default function GameItem({ game }) {
   return (
-    <li>
-      <ExternalLink href={game.GameLink}>{game.Game}</ExternalLink> ({game.Genre}, {game.Year})
-      <br />
+    <li className="game-card">
+      <span className="game-title">
+        <ExternalLink href={game.GameLink}>{game.Game}</ExternalLink>
+      </span>
+      <span className="game-meta">
+        ({game.Genre}, {game.Year})
+      </span>
       Developer: <ExternalLink href={game.DevLink}>{game.Dev}</ExternalLink>
       <br />
       Publisher: <ExternalLink href={game.PublisherLink}>{game.Publisher}</ExternalLink>

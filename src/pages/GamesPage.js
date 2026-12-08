@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchGames } from '../services/gamesApi';
 import GameItem from '../components/GameItem';
+import '../App.css';
 
 export default function GamesPage() {
   const [searchParams] = useSearchParams();
@@ -33,16 +34,16 @@ export default function GamesPage() {
     };
   }, [year]);
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) return <div className="page">Loading...</div>;
+  if (error) return <div className="page">Error: {error}</div>;
 
   return (
-    <div>
+    <div className="page">
       <h1>{year ? `Games from ${year}` : 'All Games'}</h1>
       {games.length === 0 ? (
         <p>No games found.</p>
       ) : (
-        <ul>
+        <ul className="games-grid">
           {games.map((game, index) => (
             <GameItem key={game.id ?? `${game.Game}-${game.Year}-${index}`} game={game} />
           ))}
