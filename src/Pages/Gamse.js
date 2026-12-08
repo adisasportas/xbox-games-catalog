@@ -16,7 +16,7 @@ function Gamse() {
     ApiHw.fetchGamesByYear(yearQuery)
       .then(data => {
         const filteredGames = yearQuery
-          ? data.filter(game => game.Year.toString() === yearQuery)
+          ? data.filter(game => String(game.Year) === yearQuery)
           : data;
         setGames(filteredGames);
         setLoading(false);
@@ -35,8 +35,9 @@ function Gamse() {
     <div>
       <h1>{yearQuery ? `Games from ${yearQuery}` : 'All Games'}</h1>
       <ul>
-        {games.map(game => (
-          <li key={game.id}> {/* Use game.id if it exists, otherwise index could be used as a fallback */}
+        {games.map((game, index) => (
+          // The API has no id field, so build a stable key from the game data
+          <li key={game.id ?? `${game.Game}-${game.Year}-${index}`}>
             <a href={game.GameLink} target="_blank" rel="noopener noreferrer">{game.Game}</a> 
             ({game.Genre}, {game.Year})
             <br />
