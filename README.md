@@ -2,6 +2,10 @@
 
 A small React app for browsing Xbox games. It shows the list of games, and lets you narrow it down to a single release year.
 
+![Xbox Games Catalog](docs/screenshot.png)
+
+> The games API is served over plain HTTP only, so the app runs locally (`npm start`) rather than as an HTTPS live demo.
+
 For each game it shows the name, genre and year, plus links to the developer, the publisher and the platform.
 
 ## Use it
