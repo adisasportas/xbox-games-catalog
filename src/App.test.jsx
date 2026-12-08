@@ -18,7 +18,7 @@ const GAMES = [
 ];
 
 beforeEach(() => {
-  global.fetch = jest.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(GAMES) }));
+  global.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(GAMES) }));
 });
 
 test('the home page opens the games list and shows each game', async () => {
@@ -30,8 +30,8 @@ test('the home page opens the games list and shows each game', async () => {
 });
 
 test('shows an error message when the request fails', async () => {
-  global.fetch = jest.fn(() => Promise.resolve({ ok: false, status: 500 }));
-  jest.spyOn(console, 'error').mockImplementation(() => {});
+  global.fetch = vi.fn(() => Promise.resolve({ ok: false, status: 500 }));
+  vi.spyOn(console, 'error').mockImplementation(() => {});
   render(<App />);
   expect(await screen.findByText(/Error: HTTP status 500/)).toBeInTheDocument();
 });

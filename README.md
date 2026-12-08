@@ -4,7 +4,7 @@ A small React app for browsing Xbox games. It shows the list of games, and lets 
 
 ![Xbox Games Catalog](docs/screenshot.png)
 
-> The games API is served over plain HTTP only, so the app runs locally (`npm start`) rather than as an HTTPS live demo.
+> The games API is served over plain HTTP only, so the app runs locally (`npm run dev`) rather than as an HTTPS live demo.
 
 For each game it shows the name, genre and year, plus links to the developer, the publisher and the platform.
 
@@ -23,7 +23,7 @@ You need [Node.js](https://nodejs.org) 18 or newer.
 
 ```bash
 npm install
-npm start        # opens http://localhost:3000
+npm run dev        # opens http://localhost:5173/
 ```
 
 Other commands:
@@ -36,7 +36,7 @@ npm run build    # a production build in the build/ folder
 ## How it is built
 
 - **React 18** with **React Router 6** (one page, `/games`).
-- **Create React App** for the build and the test runner.
+- **Vite** for the dev server and build, **Vitest** for tests.
 - The games come from a public API: `http://fs1.co.il/bus/xbox1.php` (with an optional `year` parameter).
   The request is made in `src/services/gamesApi.js`.
 
