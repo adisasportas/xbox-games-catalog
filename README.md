@@ -6,9 +6,9 @@ For each game it shows the name, genre and year, plus links to the developer, th
 
 ## Use it
 
-| Address | What you see |
-|---|---|
-| `/games` | All games |
+| Address            | What you see                    |
+| ------------------ | ------------------------------- |
+| `/games`           | All games                       |
 | `/games?year=2021` | Only the games released in 2021 |
 
 The home page (`/`) and any unknown address lead to `/games`.
@@ -34,13 +34,14 @@ npm run build    # a production build in the build/ folder
 - **React 18** with **React Router 6** (one page, `/games`).
 - **Create React App** for the build and the test runner.
 - The games come from a public API: `http://fs1.co.il/bus/xbox1.php` (with an optional `year` parameter).
-  The request is made in `src/components/ApiHw.js`.
+  The request is made in `src/services/gamesApi.js`.
 
 ```
 src/
   App.js                routes
-  Pages/Gamse.js        the games page (loading, error and list)
-  components/ApiHw.js   the call to the games API
+  pages/GamesPage.js      the games page (loading, error and list)
+  components/GameItem.js  one game in the list
+  services/gamesApi.js    the call to the games API
   App.test.js           tests: the list is shown, and errors are shown
 ```
 

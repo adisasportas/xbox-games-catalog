@@ -3,8 +3,17 @@ import App from './App';
 
 const GAMES = [
   {
-    id: 1, Game: 'Halo Infinite', Genre: 'Shooter', Year: 2021, GameLink: '#', Dev: '343 Industries', DevLink: '#',
-    Publisher: 'Xbox Game Studios', PublisherLink: '#', Platform: 'Xbox Series X', PlatformLink: '#',
+    id: 1,
+    Game: 'Halo Infinite',
+    Genre: 'Shooter',
+    Year: 2021,
+    GameLink: '#',
+    Dev: '343 Industries',
+    DevLink: '#',
+    Publisher: 'Xbox Game Studios',
+    PublisherLink: '#',
+    Platform: 'Xbox Series X',
+    PlatformLink: '#',
   },
 ];
 
